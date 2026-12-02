@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بيجامات فاخرة | ملابس نوم أصلية</title>
+  <meta name="description" content="تشكيلة بيجامات فاخرة بخمسة ألوان مميزة: أحمر، أبيض، أسود، وردي، وأزرق. خامات راقية تضمن لك الراحة والأنشاط.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo">
+        <span class="logo-icon">✨</span>
+        <h1>تشكيلة البيجامات <span>الفاخرة</span></h1>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="cart-btn" id="cart-toggle-btn" aria-label="سلة التسوق">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span>السلة</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Single Interface Container -->
+  <main style="padding-top: 5rem; min-height: 90vh;">
+    <section class="section" style="padding-top: 2rem;">
+      <div class="section-header">
+        <span class="badge"><i class="fa-solid fa-sparkles"></i> 5 ألوان مميزة 5 خيارات راقية</span>
+        <h2>تسوقي تشكيلة البيجامات</h2>
+        <p>استخدمي تصفية البحث الذكية لتحديد اللون والمقاس ونوع القماش المفضل لديكِ.</p>
+      </div>
+
+      <!-- Search & Filter Controls -->
+      <div class="search-filter-section">
+        <div class="search-filter-grid">
+          
+          <!-- Search input -->
+          <div class="search-box">
+            <input type="text" id="search-input" placeholder="ابحثي باسم البيجامة أو التفاصيل...">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </div>
+
+          <!-- Color filter -->
+          <div class="filter-group">
+            <label for="color-filter"><i class="fa-solid fa-palette"></i> اللون:</label>
+            <select id="color-filter" class="filter-select">
+              <option value="all">جميع الألوان (5)</option>
+              <option value="red">أحمر</option>
+              <option value="white">أبيض</option>
+              <option value="black">أسود</option>
+              <option value="pink">وردي</option>
+              <option value="blue">أزرق</option>
+            </select>
+          </div>
+
+          <!-- Size filter -->
+          <div class="filter-group">
+            <label for="size-filter"><i class="fa-solid fa-ruler-horizontal"></i> المقاس:</label>
+            <select id="size-filter" class="filter-select">
+              <option value="all">جميع المقاسات</option>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+          </div>
+
+          <!-- Fabric filter -->
+          <div class="filter-group">
+            <label for="fabric-filter"><i class="fa-solid fa-shirt"></i> نوع القماش:</label>
+            <select id="fabric-filter" class="filter-select">
+              <option value="all">جميع الخامات</option>
+              <option value="silk">حرير ساتان</option>
+              <option value="cotton">قطن ناعم</option>
+              <option value="velvet">مخمل فاخر</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Products Grid (Exactly 5 items: Red, White, Black, Pink, Blue) -->
+      <div class="products-grid" id="products-grid">
+        <!-- Rendered dynamically by script.js -->
+      </div>
+      
+      <!-- Empty Search Message -->
+      <div id="no-results" style="display: none; text-align: center; padding: 4rem 1rem; color: var(--clr-text-muted);">
+        <i class="fa-solid fa-filter-circle-xmark" style="font-size: 3.5rem; margin-bottom: 1rem; opacity: 0.4;"></i>
+        <h3 style="font-size: 1.3rem; margin-bottom: 0.5rem; color: var(--clr-dark);">لا توجد نتائج تطابق خيارات البحث</h3>
+        <p>جربي تغيير اللون أو المقاس أو نوع القماش للوصول للنتيجة المطلوبة.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+      <p>© 2026 تشكيلة البيجامات الفاخرة. جميع الحقوق محفوظة.</p>
+      <div class="payment-icons">
+        <i class="fa-brands fa-cc-visa" title="فيزا"></i>
+        <i class="fa-brands fa-cc-mastercard" title="ماستركارد"></i>
+        <i class="fa-brands fa-apple-pay" title="أبل باي"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> سلة التسوق</h3>
+      <button class="cart-close-btn" id="cart-close-btn" aria-label="إغلاق السلة">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cart-items-container">
+      <!-- Cart items rendered by JS -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الإجمالي الكلي:</span>
+        <span class="total-price" id="cart-total-price">0 أوقية</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">
+        متابعة الشراء والإنهاء <i class="fa-solid fa-arrow-left"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="quickview-modal-overlay">
+    <div class="modal" id="quickview-modal">
+      <button class="modal-close" id="modal-close-btn" aria-label="إغلاق المعاينة"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-img-container">
+        <img src="images/WhatsApp Image 2026-09-01 at 20.53.43.jpeg" alt="معاينة المنتج المكبرة" class="modal-img" id="modal-img">
+      </div>
+      <div class="modal-content">
+        <span class="product-category" id="modal-category">حرير ساتان</span>
+        <h3 id="modal-title" style="font-size: 1.5rem; margin-bottom: 0.5rem; font-family: var(--font-display);">بيجامة حمراء فاخرة</h3>
+        <p id="modal-desc" class="product-desc" style="margin-bottom: 1.2rem;">وصف تفصيلي للمنتج وخامته الفاخرة.</p>
+        
+        <div style="margin-bottom: 1rem;">
+          <strong style="font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">اللون الرئيسي:</strong>
+          <div id="modal-color-tag" style="display: inline-block; padding: 0.3rem 0.9rem; border-radius: var(--radius-full); font-size: 0.85rem; font-weight: 600; background: var(--clr-primary-light); color: var(--clr-dark);">
+            أحمر
+          </div>
+        </div>
+
+        <div style="margin-bottom: 1.5rem;">
+          <strong style="font-size: 0.9rem; display: block; margin-bottom: 0.5rem;">المقاسات المتوفرة:</strong>
+          <div class="product-sizes" id="modal-sizes">
+            <!-- Dynamic sizes -->
+          </div>
+        </div>
+
+        <div class="product-footer" style="margin-top: auto;">
+          <div class="product-price">
+            <span class="current-price" id="modal-price">3,200 أوقية</span>
+          </div>
+          <button class="add-to-cart-btn" id="modal-add-btn">
+            <i class="fa-solid fa-cart-plus"></i> أضيفي للسلة
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-check toast-icon" style="color: var(--clr-success);"></i>
+    <span id="toast-message">تمت إضافة المنتج إلى السلة بنجاح!</span>
+  </div>
+
+  <!-- JavaScript Code -->
+  <script src="script.js"></script>
+</body>
+</html>
